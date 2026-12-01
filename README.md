@@ -20,7 +20,7 @@ Built with AI-assisted development; architecture, IAM and deployment designed an
 
 *   **Hosting:** Amazon S3 (Static Web Hosting)
 *   **CDN & HTTPS:** Amazon CloudFront + AWS Certificate Manager (ACM)
-*   **Security:** AWS IAM with OpenID Connect (OIDC) — *Zero hardcoded passwords*.
+*   **Security:** AWS IAM credentials stored as encrypted GitHub Actions secrets (nothing hardcoded in the repository), with a bucket-scoped policy.
 *   **CI/CD:** GitHub Actions (Automated deployment and cache invalidation).
 *   **Frontend:** Vanilla JS, Service Workers (Offline-first), IndexedDB.
 
@@ -28,7 +28,7 @@ Built with AI-assisted development; architecture, IAM and deployment designed an
 
 ## 🚧 Challenges Solved (The "Real" Engineering)
 
-1. **Secure CI/CD (No Passwords):** I ditched long-term AWS Access Keys. Instead, I set up an IAM Identity Provider for GitHub and created a Trust Policy that allows GitHub Actions to assume a temporary role via OIDC.
+1. **Secrets handling:** AWS credentials are kept only in encrypted GitHub Actions secrets and never committed to the repository. Next improvement planned: replace access keys with GitHub OIDC and a short-lived IAM role.
 2. **S3 Permissions:** Encountered an `AccessDenied` error during deployment. I resolved it by fine-tuning the IAM Policy to grant `s3:ListBucket` and `s3:PutObject` specifically to the `velo-lhr-prod` bucket.
 3. **Cache Invalidation:** Configured the CI/CD pipeline to automatically run `aws cloudfront create-invalidation` after every deployment to ensure users always see the latest version.
 4. **PWA Auto-Updates:** Built a custom version-checking mechanism using Service Workers and a `version.json` file. The app silently updates local IndexedDB data when a user reconnects.
