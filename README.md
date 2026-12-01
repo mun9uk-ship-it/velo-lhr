@@ -15,7 +15,8 @@ A live, production-ready Progressive Web App (PWA) that helps travellers find ho
 
 ## ☁️ Cloud Architecture & DevOps (The Real Project)
 
-This isn't just a frontend tutorial. It is a fully deployed cloud project using modern AWS practices.
+A fully deployed serverless cloud project using modern AWS practices.
+Built with AI-assisted development; architecture, IAM and deployment designed and operated by me.
 
 *   **Hosting:** Amazon S3 (Static Web Hosting)
 *   **CDN & HTTPS:** Amazon CloudFront + AWS Certificate Manager (ACM)
